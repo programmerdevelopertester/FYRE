@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FYRE</title>
+
+  <!-- Fonte estilo Minecraft -->
+  <link href="https://fonts.cdnfonts.com/css/minecraft-4" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Minecraft', sans-serif;
+      background: #111;
+      color: #fff;
+      display: flex;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 220px;
+      background: #000;
+      height: 100vh;
+      padding: 20px;
+      position: fixed;
+      left: 0;
+      top: 0;
+    }
+
+    .sidebar h1 {
+      color: #ffcc00;
+      font-size: 32px;
+      text-align: center;
+      margin-bottom: 40px;
+      text-shadow: 2px 2px #000;
+    }
+
+    .sidebar ul {
+      list-style: none;
+    }
+
+    .sidebar ul li {
+      margin: 20px 0;
+    }
+
+    .sidebar ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    .sidebar ul li a:hover {
+      color: #ffcc00;
+    }
+
+    /* Conteúdo principal */
+    .main {
+      margin-left: 220px;
+      width: calc(100% - 220px);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(circle at center, #ffcc00, #ffaa00, #111);
+    }
+
+    /* Raios animados */
+    .lightning {
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      top: -50%;
+      left: -50%;
+      background: repeating-linear-gradient(
+        115deg,
+        rgba(255, 255, 0, 0.3) 0px,
+        rgba(255, 255, 0, 0.3) 2px,
+        transparent 2px,
+        transparent 6px
+      );
+      animation: flash 2s infinite linear;
+      z-index: 0;
+    }
+
+    @keyframes flash {
+      0% { opacity: 0.2; transform: rotate(0deg) scale(1); }
+      50% { opacity: 0.6; transform: rotate(10deg) scale(1.1); }
+      100% { opacity: 0.2; transform: rotate(-10deg) scale(1); }
+    }
+
+    .logo, .subtitle, .countdown, .modes {
+      position: relative;
+      z-index: 1;
+    }
+
+    .logo {
+      font-size: 120px;
+      font-weight: bold;
+      color: #ffcc00;
+      text-shadow: 5px 5px 0 #000, -3px -3px 0 #333;
+      margin-bottom: 20px;
+    }
+
+    .subtitle {
+      font-size: 28px;
+      margin-bottom: 20px;
+      color: #fff;
+      text-shadow: 2px 2px #000;
+    }
+
+    /* Contador */
+    .countdown {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 40px;
+    }
+
+    .countdown div {
+      background: #000;
+      padding: 20px;
+      border-radius: 8px;
+      font-size: 20px;
+      text-align: center;
+      min-width: 80px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    }
+
+    .countdown span {
+      display: block;
+      font-size: 28px;
+      font-weight: bold;
+      color: #ffcc00;
+    }
+
+    /* Cards modos */
+    .modes {
+      display: flex;
+      gap: 40px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      background: #1c1c1c;
+      padding: 20px;
+      border-radius: 12px;
+      width: 220px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.3);
+      transition: 0.3s;
+      text-align: center;
+    }
+
+    .card img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+      background: #ffcc00;
+      color: #000;
+    }
+
+    .card h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: #bbb;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Menu lateral -->
+  <div class="sidebar">
+    <h1>FYRE</h1>
+    <ul>
+      <li><a href="#">Início</a></li>
+      <li><a href="#">Loja</a></li>
+      <li><a href="#">Fórum</a></li>
+      <li><a href="#">Termos</a></li>
+      <li><a href="#">Discord</a></li>
+      <li><a href="#">Mais</a></li>
+      <li><a href="#">Entrar</a></li>
+      <li><a href="#">Registrar</a></li>
+    </ul>
+  </div>
+
+  <!-- Conteúdo principal -->
+  <div class="main">
+    <div class="lightning"></div>
+
+    <div class="logo">FYRE</div>
+    <div class="subtitle">RankUP FYRE em setembro!</div>
+
+    <!-- Contador -->
+    <div class="countdown">
+      <div><span id="days">00</span>Dias</div>
+      <div><span id="hours">00</span>Horas</div>
+      <div><span id="minutes">00</span>Min</div>
+      <div><span id="seconds">00</span>Seg</div>
+    </div>
+
+    <!-- Cards dos modos -->
+    <div class="modes">
+      <div class="card">
+        <img src="https://i.imgur.com/J1t8Y2c.png" alt="HungerGames">
+        <h3>HungerGames</h3>
+        <p>Em desenvolvimento!</p>
+      </div>
+      <div class="card">
+        <img src="https://i.imgur.com/0nbnJ7x.png" alt="Bedwars">
+        <h3>Bedwars</h3>
+        <p>Em desenvolvimento!</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script do contador -->
+  <script>
+    // Defina a data do lançamento
+    const launchDate = new Date("Sep 30, 2025 00:00:00").getTime();
+
+    const timer = setInterval(function() {
+      const now = new Date().getTime();
+      const distance = launchDate - now;
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById("days").innerText = days;
+      document.getElementById("hours").innerText = hours;
+      document.getElementById("minutes").innerText = minutes;
+      document.getElementById("seconds").innerText = seconds;
+
+      if (distance < 0) {
+        clearInterval(timer);
+        document.querySelector(".countdown").innerHTML = "Já está disponível!";
+      }
+    }, 1000);
+  </script>
+
+</body>
+</html>
